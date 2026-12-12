@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дед Мороз и Снегурочка на дом в Москве - 2,5 часа сказки по личному сценарию</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        night: '#0B172A',
+                        emeraldDeep: '#0F2922',
+                        cherry: '#B91C1C',
+                        cherryHover: '#991B1B',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        cream: '#FFFDF8',
+                        creamSoft: '#F8F4EA',
+                    },
+                    boxShadow: {
+                        gold: '0 10px 30px -5px rgba(212, 175, 55, 0.35)',
+                        cherry: '0 12px 28px -6px rgba(185, 28, 28, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 20% 20%, #173b32 0%, #0B172A 55%, #070f1d 100%);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B48A1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased pb-20 sm:pb-0 selection:bg-cherry selection:text-white">
+
+    <!-- Снегопад на фоне -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- 1. ШАПКА САЙТА -->
+    <header class="sticky top-0 z-30 bg-night/95 backdrop-blur-md border-b border-gold/20 text-white">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="text-2xl sm:text-3xl">🎅</span>
+                <div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold leading-none text-gold">Сказка в дом</div>
+                    <div class="text-[11px] text-slate-300 tracking-wide">Москва • Дед Мороз и Снегурочка</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+                <a href="#program" class="hover:text-gold transition">Программа 2,5 часа</a>
+                <a href="#compare" class="hover:text-gold transition">Сравнение цен</a>
+                <a href="#faq" class="hover:text-gold transition">Частые вопросы</a>
+                <a href="#booking" class="hover:text-gold transition">Бронь даты</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="tel:+79031730044" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-gold/40 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-goldLight transition">
+                    <span>📞</span>
+                    <span>+7 (903) 173-00-44</span>
+                </a>
+                <a href="#booking" class="hidden sm:inline-flex bg-cherry hover:bg-cherryHover text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-cherry transition">
+                    Занять дату
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero-bg text-white relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Левая колонка: УТП и цена -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-goldLight text-xs sm:text-sm font-semibold mb-5 backdrop-blur-sm">
+                        <span>🎄</span>
+                        <span>г. Москва • Индивидуальный выезд на дом</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] mb-5">
+                        Настоящий Дед Мороз, который <span class="gold-gradient-text italic">знает о вашем ребенке все</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-6 max-w-2xl">
+                        Никакой спешки и заученных шаблонов за 15 минут. Мы заранее пишем <strong class="text-white">персональный сценарий</strong> под характер и увлечения малыша, проводим <strong class="text-goldLight">2,5 часа</strong> игр и конкурсов, тайно перехватываем ваш подарок у двери и вручаем <strong class="text-white">свой сладкий набор</strong>.
+                    </p>
+
+                    <!-- Акционный блок цены -->
+                    <div class="card-glass rounded-3xl p-5 sm:p-6 mb-7 border-gold/40">
+                        <div class="flex flex-wrap items-baseline justify-between gap-3 mb-2">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-goldLight font-bold block mb-1">Спецпредложение за весь выезд (2,5 часа):</span>
+                                <div class="flex items-baseline gap-3">
+                                    <span class="text-3xl sm:text-5xl font-extrabold text-white">29 900 ₽</span>
+                                    <span class="text-sm sm:text-lg text-slate-400 line-through">вместо 35 000 ₽ / 1 час</span>
+                                </div>
+                            </div>
+                            <span class="bg-cherry text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+                                Выгода более 55 000 ₽
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-goldLight font-medium pt-2 border-t border-white/10">
+                            ⚡ Специальная цена 29 900 ₽ вместо 35 000 ₽/час действует при оформлении заявки прямо сейчас.
+                        </p>
+                    </div>
+
+                    <!-- Кнопки действия -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="#booking" class="bg-cherry hover:bg-cherryHover text-white font-bold text-center text-base px-7 py-4 rounded-2xl shadow-cherry transition">
+                            Забронировать за 29 900 ₽ сейчас
+                        </a>
+                        <a href="tel:+79031730044" class="bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-center text-sm sm:text-base px-6 py-4 rounded-2xl transition">
+                            Позвонить: +7 (903) 173-00-44
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Карточка тарифа и ключевых бонусов -->
+                <div class="lg:col-span-5">
+                    <div class="bg-cream text-slate-800 rounded-3xl p-6 sm:p-8 shadow-gold border-2 border-gold relative">
+                        <div class="absolute -top-3.5 right-6 bg-emeraldDeep text-goldLight text-xs font-bold px-3.5 py-1 rounded-full border border-gold/50">
+                            Все включено в 1 выезд
+                        </div>
+
+                        <div class="text-center border-b border-slate-200 pb-5 mb-5">
+                            <div class="text-4xl mb-2">🎅🤶🎁</div>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-night">Тариф «Личная сказка»</h2>
+                            <p class="text-xs text-slate-500 mt-1">Для 1 семьи или небольшой компании детей дома</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm mb-6">
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-cherry/10 text-cherry flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong>2,5 часа (150 минут)</strong> живого праздника без взглядов на часы</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-cherry/10 text-cherry flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong>Личный сценарий:</strong> созвон с родителями, учет интересов, любимых героев, стихов и побед за год</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-cherry/10 text-cherry flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong>Тайный перехват подарка:</strong> забираем ваш сюрприз в подъезде и кладем в волшебный мешок</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-cherry/10 text-cherry flex items-center justify-center font-bold shrink-0">✓</span>
+                                <span><strong>Сладкий подарок от нас</strong> каждому ребенку в дополнение к основному подарку</span>
+                            </li>
+                        </ul>
+
+                        <div class="bg-creamSoft rounded-2xl p-4 border border-gold/40 text-center">
+                            <div class="text-xs text-slate-500 mb-0.5">Цена при оформлении заявки прямо сейчас:</div>
+                            <div class="text-3xl font-extrabold text-cherry">29 900 ₽ <span class="text-sm font-normal text-slate-400 line-through">35 000 ₽/час</span></div>
+                            <div class="text-[11px] text-slate-600 mt-1">Оплата после согласования сценария и времени</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ПОЧЕМУ ЭТО ВЫЗЫВАЕТ 100% ВЕРУ В ЧУДО -->
+    <section class="py-14 sm:py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cherry font-bold text-xs uppercase tracking-widest">Наш главный секрет</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-night mt-1 mb-3">
+                    Почему дети верят нам с первой секунды
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Мы не просто надеваем костюмы: мы готовимся к встрече с вашим ребенком так, будто весь год наблюдали за ним из Великого Устюга.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-cherry/10 text-2xl flex items-center justify-center mb-4">📝</div>
+                    <h3 class="font-bold text-lg text-night mb-2">Анкета и сценарий под малыша</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Заранее узнаем у вас имя лучшего друга, любимый мультфильм, чему ребенок научился за год и какие стихи или песни он подготовил. Дед Мороз похвалит его за реальные успехи.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-gold/20 text-2xl flex items-center justify-center mb-4">⏳</div>
+                    <h3 class="font-bold text-lg text-night mb-2">2,5 часа вместо 15-минутной беготни</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Даже самый застенчивый малыш успеет привыкнуть: сначала заходит добрая Снегурочка, знакомится, вовлекает в игру, и только потом появляется Дед Мороз. Никаких слез и испуга.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200/80">
+                    <div class="w-12 h-12 rounded-2xl bg-emeraldDeep/10 text-2xl flex items-center justify-center mb-4">🤫</div>
+                    <h3 class="font-bold text-lg text-night mb-2">Двойной сюрприз из мешка</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        За 5 минут до звонка в дверь мы тихо забираем ваш подарок на лестничной площадке и прячем в мешок, а сверху добавляем наш фирменный сладкий подарок от сказочных героев.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ПРОГРАММА ВИЗИТА (2,5 ЧАСА ПО ЭТАПАМ) -->
+    <section id="program" class="py-14 sm:py-20 bg-creamSoft border-y border-gold/25">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-cherry font-bold text-xs uppercase tracking-widest">Пошаговый план праздника</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-night mt-1 mb-3">
+                    Как проходят 2,5 часа волшебства у вас дома
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Программа гибко подстраивается под возраст и настроение ребенка в моменте.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="px-3.5 py-2 rounded-xl bg-night text-gold font-bold text-xs sm:text-sm shrink-0 text-center">
+                        До входа в квартиру
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-night">Тайный перехват подарка в подъезде</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Звоним родителям, когда подходим к двери. Тихо забираем подготовленный вами подарок и кладем его в мешок Деда Мороза рядом с нашим сладким набором.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="px-3.5 py-2 rounded-xl bg-cherry text-white font-bold text-xs sm:text-sm shrink-0 text-center">
+                        00:00 - 00:30
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-night">Мягкое знакомство со Снегурочкой и выход Деда Мороза</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Первой появляется Снегурочка, налаживает контакт с ребенком в игровой форме, а затем вместе вы зовете Деда Мороза. Дедушка обращается к малышу по имени и упоминает его главные достижения за год.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="px-3.5 py-2 rounded-xl bg-cherry text-white font-bold text-xs sm:text-sm shrink-0 text-center">
+                        00:30 - 01:45
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-night">Индивидуальные игры, конкурсы и творческий блок</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Тематические игры под интересы ребенка (динозавры, принцессы, космос, супергерои или любимые сказки), загадки, хоровод у елки, танцевальные мини-конкурсы и музыкальные задания.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="px-3.5 py-2 rounded-xl bg-cherry text-white font-bold text-xs sm:text-sm shrink-0 text-center">
+                        01:45 - 02:30
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-night">Душевная беседа, стихи, вручение подарков и фотосессия</h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Спокойный разговор о мечтах на новый год, выступление ребенка (стих, песня или танец), торжественное вручение вашего подарка и нашего сладкого сюрприза, памятные фото всей семьей у елки.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. СРАВНЕНИЕ С ОБЫЧНЫМИ АГЕНТСТВАМИ -->
+    <section id="compare" class="py-14 sm:py-20 bg-night text-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold font-bold text-xs uppercase tracking-widest">Честная математика</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1 mb-3">
+                    Сравните наш визит с обычными агентствами Москвы
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300">
+                    Специальная цена <strong class="text-goldLight">29 900 ₽ вместо 35 000 ₽/час</strong> действует при оформлении заявки прямо сейчас.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Обычные агентства -->
+                <div class="rounded-3xl p-6 sm:p-8 bg-white/5 border border-white/10 text-slate-300">
+                    <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Обычный вызов по рынку</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">35 000 ₽ <span class="text-base font-normal text-slate-400">за 1 час</span></div>
+                    <p class="text-xs text-slate-400 mb-6 pb-4 border-b border-white/10">За 2,5 часа придется заплатить от 87 500 ₽</p>
+
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span>Шаблонный текст, который артисты повторяют в 10 квартирах за день</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span>Спешка: артисты торопятся на следующий адрес</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span>Ребенок не успевает привыкнуть и часто стесняется</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-red-400 font-bold">✕</span>
+                            <span>Сладкий подарок нужно покупать отдельно за свой счет</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Наше предложение -->
+                <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emeraldDeep to-[#112a24] border-2 border-gold shadow-gold relative">
+                    <div class="inline-block bg-cherry text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                        Акция при заказе прямо сейчас
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-goldLight mb-1">29 900 ₽ <span class="text-base font-normal text-white">за весь выезд (2,5 часа)</span></div>
+                    <p class="text-xs text-emerald-200 mb-6 pb-4 border-b border-gold/25">Вместо 35 000 ₽ за 1 час - фиксированная цена без доплат</p>
+
+                    <ul class="space-y-3 text-sm text-white">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-gold font-bold">✓</span>
+                            <span><strong>Персональный сценарий</strong> под интересы, возраст и достижения вашего ребенка</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-gold font-bold">✓</span>
+                            <span><strong>Целых 2,5 часа</strong> спокойного, глубокого погружения в сказку</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-gold font-bold">✓</span>
+                            <span><strong>Тайный перехват вашего подарка</strong> перед входом в квартиру</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-gold font-bold">✓</span>
+                            <span><strong>Фирменный сладкий подарок</strong> от Деда Мороза и Снегурочки включен</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-6">
+                        <a href="#booking" class="block w-full text-center bg-cherry hover:bg-cherryHover text-white font-bold text-sm py-3.5 rounded-xl shadow-cherry transition">
+                            Зафиксировать цену 29 900 ₽ сейчас
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ЧАСТЫЕ ВОПРОСЫ РОДИТЕЛЕЙ (FAQ) -->
+    <section id="faq" class="py-14 sm:py-20 bg-cream">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <span class="text-cherry font-bold text-xs uppercase tracking-widest">Ответы на вопросы</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-night mt-1">
+                    Что чаще всего спрашивают родители
+                </h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <details class="group bg-white rounded-2xl border border-slate-200 p-5" open>
+                    <summary class="font-bold text-night cursor-pointer flex items-center justify-between gap-4 list-none">
+                        <span>Как фиксируется цена 29 900 ₽ за 2,5 часа?</span>
+                        <span class="text-cherry text-xl group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                        Специальная цена 29 900 ₽ за весь выезд (2,5 часа) вместо 35 000 ₽ за 1 час действует при оформлении заявки прямо сейчас через форму на сайте или по телефону +7 (903) 173-00-44. Мы закрепляем за вами дату, время и акционную стоимость до конца сезона.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+                    <summary class="font-bold text-night cursor-pointer flex items-center justify-between gap-4 list-none">
+                        <span>Как вы готовите индивидуальный сценарий под нашего ребенка?</span>
+                        <span class="text-cherry text-xl group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                        После бронирования даты мы созваниваемся с вами (или списываемся в мессенджере) и заполняем небольшую анкету: имя и возраст ребенка, чем он увлекается, какие мультики смотрит, какие успехи были в этом году, какой стих или песню он учит. На основе этого мы адаптируем диалоги, загадки и конкурсы.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+                    <summary class="font-bold text-night cursor-pointer flex items-center justify-between gap-4 list-none">
+                        <span>Что делать, если ребенок совсем маленький и может испугаться?</span>
+                        <span class="text-cherry text-xl group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                        У нас огромный запас времени - 2,5 часа. Сначала в комнату заходит только Снегурочка, говорит тихим, добрым голосом и играет с малышом на его уровне. Когда ребенок освоится и улыбнется, она предлагает вместе позвать Деда Мороза.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+                    <summary class="font-bold text-night cursor-pointer flex items-center justify-between gap-4 list-none">
+                        <span>Можно ли пригласить в гости друзей с детьми?</span>
+                        <span class="text-cherry text-xl group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                        Да, конечно! Если на празднике будет 2 или 3 ребенка, мы включим в сценарий факты о каждом малыше, чтобы никто не остался без внимания Деда Мороза и сладкого подарка.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ФОРМА БРОНИРОВАНИЯ -->
+    <section id="booking" class="py-14 sm:py-20 bg-creamSoft border-t border-gold/30">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Левый инфо-блок -->
+                <div class="lg:col-span-5">
+                    <span class="text-cherry font-bold text-xs uppercase tracking-widest">Бронирование без предоплаты сейчас</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-night mt-1 mb-4">
+                        Оставьте заявку прямо сейчас и зафиксируйте 29 900 ₽
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Специальная цена <strong class="text-night">29 900 ₽ за выезд (2,5 часа)</strong> вместо <strong class="text-slate-500 line-through">35 000 ₽/час</strong> действует при оформлении заказа прямо сейчас.
+                    </p>
+
+                    <div class="bg-white rounded-2xl p-5 border border-gold/40 space-y-3 mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">🎁</span>
+                            <span class="text-xs sm:text-sm font-semibold text-night">Ваш подарок заберем у двери + подарим свой сладкий набор</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">📍</span>
+                            <span class="text-xs sm:text-sm font-semibold text-night">Работаем по всей Москве</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl">🧾</span>
+                            <span class="text-xs sm:text-sm font-semibold text-night">Официальный чек от самозанятого</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-night text-white">
+                        <div class="text-xs text-slate-300 mb-1">Или позвоните нам напрямую:</div>
+                        <a href="tel:+79031730044" class="text-xl sm:text-2xl font-extrabold text-goldLight hover:text-gold transition">
+                            +7 (903) 173-00-44
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правый блок: Форма Formspree -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200">
+                        <form id="bookingForm" action="https://formspree.io/f/xrpkpvln" method="POST" class="space-y-4">
+                            <input type="hidden" name="_subject" value="Новая заявка: Дед Мороз и Снегурочка 29 900 ₽ (Москва)">
+
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-2">
+                                <div>
+                                    <h3 class="font-bold text-lg sm:text-xl text-night">Заявка на выезд (2,5 часа)</h3>
+                                    <p class="text-xs text-cherry font-semibold mt-0.5">
+                                        Спеццена 29 900 ₽ вместо 35 000 ₽/час при заказе прямо сейчас
+                                    </p>
+                                </div>
+                                <span class="text-2xl">🎄</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="parentName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Ваше имя *</label>
+                                    <input type="text" id="parentName" name="parent_name" required placeholder="Например: Елена"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-cherry focus:ring-2 focus:ring-cherry/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="parentPhone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Телефон для связи *</label>
+                                    <input type="tel" id="parentPhone" name="phone" required placeholder="+7 (___) ___-__-__"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-cherry focus:ring-2 focus:ring-cherry/20 outline-none text-sm transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="visitDate" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Желаемая дата и время</label>
+                                <input type="text" id="visitDate" name="visit_date" placeholder="Например: 29 декабря в 18:00"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-cherry focus:ring-2 focus:ring-cherry/20 outline-none text-sm transition">
+                            </div>
+
+                            <div>
+                                <label for="childInfo" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Возраст и увлечения ребенка</label>
+                                <textarea id="childInfo" name="child_info" rows="3" placeholder="Имя, возраст, любимые мультфильмы, игры или достижения за год..."
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-cherry focus:ring-2 focus:ring-cherry/20 outline-none text-sm transition resize-none"></textarea>
+                            </div>
+
+                            <!-- Обязательный чекбокс согласия на обработку ПДн (152-ФЗ) -->
+                            <div class="pt-1">
+                                <label class="flex items-start gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="consentCheckbox" name="consent" value="Да, согласен на обработку персональных данных" required checked
+                                        class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cherry focus:ring-cherry cursor-pointer shrink-0">
+                                    <span class="text-xs text-slate-500 leading-snug">
+                                        Я даю согласие на обработку моих персональных данных в соответствии с Федеральным законом № 152-ФЗ и условиями
+                                        <button type="button" data-open-policy class="text-cherry font-semibold underline hover:text-cherryHover transition">
+                                            Политики конфиденциальности
+                                        </button>.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <!-- Сообщение об ошибке валидации или сети -->
+                            <div id="formError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                                Пожалуйста, заполните имя, телефон и подтвердите согласие на обработку персональных данных.
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="w-full bg-cherry hover:bg-cherryHover disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base py-4 rounded-2xl shadow-cherry transition cursor-pointer">
+                                Забронировать за 29 900 ₽ прямо сейчас
+                            </button>
+                        </form>
+
+                        <!-- Интерактивное подтверждение отправки заявки -->
+                        <div id="bookingSuccess" class="hidden text-center py-8 space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 text-3xl flex items-center justify-center mx-auto">
+                                ✓
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-night">Заявка принята!</h3>
+                            <p id="successDetails" class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
+                            <div class="inline-block px-4 py-2 rounded-xl bg-creamSoft border border-gold/40 text-xs font-semibold text-night">
+                                За вами зафиксирована спеццена: 29 900 ₽ за 2,5 часа + сладкий подарок
+                            </div>
+                            <div class="pt-2">
+                                <button type="button" id="resetFormBtn" class="text-xs font-bold text-cherry underline hover:text-cherryHover cursor-pointer">
+                                    Отправить еще одну заявку
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ПОДВАЛ САЙТА (С РЕКВИЗИТАМИ САМОЗАНЯТОГО ДЛЯ МОДЕРАЦИИ ВК РЕКЛАМЫ) -->
+    <footer class="bg-[#070f1d] text-slate-400 py-12 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <!-- Колонка 1: Бренд и город -->
+                <div class="md:col-span-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-2xl">🎅</span>
+                        <span class="font-serif text-2xl font-bold text-gold">Сказка в дом</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                        Индивидуальные поздравления Деда Мороза и Снегурочки на дом по персональному сценарию.
+                    </p>
+                    <p class="text-xs text-slate-400">
+                        Регион оказания услуг: <span class="text-white font-medium">г. Москва</span>
+                    </p>
+                </div>
+
+                <!-- Колонка 2: Реквизиты плательщика НПД (самозанятого) -->
+                <div class="md:col-span-5 text-xs text-slate-400 space-y-1.5">
+                    <div class="text-white font-semibold uppercase tracking-wider text-[11px] mb-2">Реквизиты исполнителя</div>
+                    <p>Исполнитель: плательщик налога на профессиональный доход (самозанятый) <span class="text-slate-200 font-medium">Бобкова Жанна Борисовна</span></p>
+                    <p>ИНН: <span class="text-slate-200 font-medium">710309334276</span></p>
+                    <p>E-mail: <a href="mailto:bobkova-007@rambler.ru" class="text-goldLight hover:underline">bobkova-007@rambler.ru</a></p>
+                    <p>Телефон: <a href="tel:+79031730044" class="text-goldLight hover:underline">+7 (903) 173-00-44</a></p>
+                </div>
+
+                <!-- Колонка 3: Быстрая связь и документы -->
+                <div class="md:col-span-3 flex flex-col md:items-end justify-between gap-4">
+                    <div class="md:text-right">
+                        <a href="tel:+79031730044" class="text-lg font-extrabold text-white hover:text-gold transition block">
+                            +7 (903) 173-00-44
+                        </a>
+                        <span class="text-[11px] text-slate-400">Ежедневно с 09:00 до 22:00</span>
+                    </div>
+                    <button type="button" data-open-policy class="text-left md:text-right text-xs text-goldLight hover:text-gold underline transition cursor-pointer">
+                        Политика конфиденциальности и обработки персональных данных
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+                <span>© 2026 Сказка в дом. Все права защищены.</span>
+                <span>Выезд 2,5 часа по персональному сценарию: 29 900 ₽ (вместо 35 000 ₽/час при заказе прямо сейчас)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (152-ФЗ) -->
+    <div id="policyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+        <div class="bg-white text-slate-800 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
+            <!-- Шапка модального окна -->
+            <div class="flex items-center justify-between gap-4 px-6 py-4 bg-night text-white border-b border-white/10">
+                <h3 id="policyTitle" class="font-serif text-xl sm:text-2xl font-bold text-gold">
+                    Политика конфиденциальности
+                </h3>
+                <button type="button" id="closePolicyTop" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xl transition cursor-pointer" aria-label="Закрыть">
+                    ×
+                </button>
+            </div>
+
+            <!-- Текст политики -->
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p>
+                    <strong class="text-night">1. Общие положения</strong><br>
+                    Настоящая Политика конфиденциальности и обработки персональных данных (далее - Политика) разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и действует в отношении всей информации, которую Оператор может получить о пользователе во время использования данного сайта в городе Москва.
+                </p>
+                <p>
+                    <strong class="text-night">2. Оператор персональных данных</strong><br>
+                    Оператором персональных данных является плательщик налога на профессиональный доход (самозанятый) Бобкова Жанна Борисовна, ИНН 710309334276, регион деятельности: г. Москва, контактный телефон: +7 (903) 173-00-44, электронная почта: bobkova-007@rambler.ru.
+                </p>
+                <p>
+                    <strong class="text-night">3. Состав и цели обработки персональных данных</strong><br>
+                    Оператор обрабатывает следующие данные, добровольно предоставленные пользователем через форму заявки на сайте: имя родителя (заказчика), контактный номер телефона, желаемая дата и время проведения мероприятия, а также сведения о возрасте и увлечениях ребенка, необходимые исключительно для составления индивидуального праздничного сценария, согласования времени выезда и обратной связи по заказу.
+                </p>
+                <p>
+                    <strong class="text-night">4. Порядок и условия обработки данных</strong><br>
+                    Обработка персональных данных осуществляется с согласия субъекта персональных данных, выраженного путем проставления отметки в соответствующем поле формы на сайте. Оператор обеспечивает сохранность персональных данных, не передает их третьим лицам (за исключением технических сервисов приема заявок Formspree, используемых для доставки уведомлений Оператору) и прекращает обработку данных по достижении целей или по требованию пользователя.
+                </p>
+                <p>
+                    <strong class="text-night">5. Права пользователя и отзыв согласия</strong><br>
+                    Пользователь вправе в любой момент уточнить, заблокировать или отозвать свое согласие на обработку персональных данных, направив уведомление на электронную почту Оператора: <a href="mailto:bobkova-007@rambler.ru" class="text-cherry underline">bobkova-007@rambler.ru</a> или позвонив по телефону <a href="tel:+79031730044" class="text-cherry underline">+7 (903) 173-00-44</a>.
+                </p>
+            </div>
+
+            <!-- Подвал модального окна -->
+            <div class="px-6 py-4 bg-creamSoft border-t border-slate-200 flex justify-end">
+                <button type="button" id="closePolicyBottom" class="bg-cherry hover:bg-cherryHover text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl transition cursor-pointer">
+                    Понятно, закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ФИКСИРОВАННАЯ НИЖНЯЯ МОБИЛЬНАЯ ПАНЕЛЬ (ДЛЯ ТРАФИКА ИЗ ВК) -->
+    <div class="fixed bottom-0 inset-x-0 z-30 sm:hidden bg-night/95 backdrop-blur-md border-t border-gold/30 p-2.5 flex items-center gap-2">
+        <a href="tel:+79031730044" class="flex-1 bg-white/10 border border-gold/40 text-goldLight font-bold text-xs py-3 rounded-xl text-center">
+            📞 Позвонить
+        </a>
+        <a href="#booking" class="flex-[1.5] bg-cherry text-white font-bold text-xs py-3 rounded-xl text-center shadow-cherry">
+            Бронь 29 900 ₽ сейчас
+        </a>
+    </div>
+
+    <script>
+        // 1. Плавный снегопад на Canvas
+        (function initSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            const count = Math.min(75, Math.floor(width / 18));
+            const flakes = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.4 + 0.8,
+                d: Math.random() * 0.8 + 0.3,
+                drift: Math.random() * 0.6 - 0.3
+            }));
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.beginPath();
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                }
+                ctx.fill();
+
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.y += f.d;
+                    f.x += f.drift + Math.sin(f.y * 0.015) * 0.25;
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // 2. Интерактивная обработка формы бронирования через Formspree AJAX и модальное окно политики
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('bookingForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const consentCheckbox = document.getElementById('consentCheckbox');
+            const successBox = document.getElementById('bookingSuccess');
+            const successDetails = document.getElementById('successDetails');
+            const errorBox = document.getElementById('formError');
+            const resetBtn = document.getElementById('resetFormBtn');
+
+            const policyModal = document.getElementById('policyModal');
+            const openPolicyBtns = document.querySelectorAll('[data-open-policy]');
+            const closePolicyTop = document.getElementById('closePolicyTop');
+            const closePolicyBottom = document.getElementById('closePolicyBottom');
+
+            function openPolicyModal() {
+                if (!policyModal) return;
+                policyModal.classList.remove('hidden');
+                policyModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closePolicyModal() {
+                if (!policyModal) return;
+                policyModal.classList.add('hidden');
+                policyModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            openPolicyBtns.forEach(function (btn) {
+                btn.addEventListener('click', openPolicyModal);
+            });
+            if (closePolicyTop) closePolicyTop.addEventListener('click', closePolicyModal);
+            if (closePolicyBottom) closePolicyBottom.addEventListener('click', closePolicyModal);
+            if (policyModal) {
+                policyModal.addEventListener('click', function (e) {
+                    if (e.target === policyModal) closePolicyModal();
+                });
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && policyModal && !policyModal.classList.contains('hidden')) {
+                    closePolicyModal();
+                }
+            });
+
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const nameInput = document.getElementById('parentName').value.trim();
+                    const phoneInput = document.getElementById('parentPhone').value.trim();
+                    const dateInput = document.getElementById('visitDate').value.trim();
+                    const isConsented = consentCheckbox ? consentCheckbox.checked : true;
+
+                    if (!nameInput || !phoneInput || !isConsented) {
+                        errorBox.textContent = 'Пожалуйста, укажите имя, телефон и подтвердите согласие на обработку персональных данных.';
+                        errorBox.classList.remove('hidden');
+                        return;
+                    }
+
+                    errorBox.classList.add('hidden');
+                    const originalBtnText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Отправляем заявку...';
+
+                    try {
+                        const formData = new FormData(form);
+                        const response = await fetch('https://formspree.io/f/xrpkpvln', {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        if (response.ok) {
+                            let message = nameInput + ', спасибо! Мы получили вашу заявку';
+                            if (dateInput) {
+                                message += ' на дату: ' + dateInput;
+                            }
+                            message += '. Скоро перезвоним по номеру ' + phoneInput + ', чтобы закрепить время и обсудить персональный сценарий.';
+
+                            successDetails.textContent = message;
+                            form.classList.add('hidden');
+                            successBox.classList.remove('hidden');
+                        } else {
+                            let serverError = 'Не удалось отправить заявку. Пожалуйста, попробуйте еще раз или позвоните нам напрямую: +7 (903) 173-00-44.';
+                            try {
+                                const data = await response.json();
+                                if (data && Array.isArray(data.errors) && data.errors.length > 0) {
+                                    serverError = data.errors.map(function (err) { return err.message; }).join(', ');
+                                }
+                            } catch (parseErr) {
+                                // Игнорируем ошибку парсинга JSON
+                            }
+                            errorBox.textContent = serverError;
+                            errorBox.classList.remove('hidden');
+                        }
+                    } catch (networkError) {
+                        errorBox.textContent = 'Ошибка соединения с сервером. Проверьте интернет или позвоните нам по номеру +7 (903) 173-00-44.';
+                        errorBox.classList.remove('hidden');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalBtnText;
+                    }
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    form.reset();
+                    if (consentCheckbox) consentCheckbox.checked = true;
+                    successBox.classList.add('hidden');
+                    form.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
